@@ -1,0 +1,3 @@
+[submodule "packages/mybpe"]
+	path = packages/mybpe
+	url = https://github.com/Vedjw/mybpe.git

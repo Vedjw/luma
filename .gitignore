@@ -1,0 +1,84 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# =========================
+# Virtual Environments
+# =========================
+.venv/
+venv/
+env/
+ENV/
+
+# =========================
+# Python Caches
+# =========================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.dmypy.json
+.dmypy.json.lock
+
+# =========================
+# Testing & Coverage
+# =========================
+.coverage
+.coverage.*
+htmlcov/
+
+# =========================
+# Packaging
+# =========================
+build/
+dist/
+*.egg-info/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# macOS
+# =========================
+.DS_Store
+.AppleDouble
+.LSOverride
+__MACOSX/
+
+# =========================
+# IDEs & Editors
+# =========================
+.idea/
+.vscode/
+.zed/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Machine Learning Artifacts
+# =========================
+checkpoints/
+runs/
+wandb/
+lightning_logs/
+
+# Model weights (remove these rules if you want to version weights)
+*.pt
+*.pth
+*.ckpt
