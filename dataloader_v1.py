@@ -46,7 +46,6 @@ class GPTDatasetV1(Dataset):
         end = start + self.max_len
 
         input_chunk = self.token_ids[start:end]
-
         target_chunk = self.token_ids[start + 1 : end + 1]
 
         return input_chunk, target_chunk
