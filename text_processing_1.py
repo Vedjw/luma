@@ -1,9 +1,9 @@
 # %%
 
+import tiktoken as tt
 import torch
+from packages.mybpe.mybpe import BasicTokenizer, GPT2Tokenizer
 from torch.utils.data import DataLoader, Dataset
-
-from mybpe import Tokenizer
 
 
 class GPTDatasetV1(Dataset):
@@ -22,8 +22,8 @@ class GPTDatasetV1(Dataset):
     def __len__(self):
         return len(self.input_ids)
 
-    def __getitem__(self, idx):
-        return self.input_ids[idx], self.target_ids[idx]
+    def __getitem__(self, index: int):
+        return self.input_ids[index], self.target_ids[index]
 
 
 def create_dataloader_v1(
@@ -35,7 +35,7 @@ def create_dataloader_v1(
     drop_last=True,
     num_workers=0,
 ):
-    tokenizer = Tokenizer("gpt-2")
+    tokenizer = tt.get_encoding("gpt2")
     dataset = GPTDatasetV1(txt, tokenizer, max_len, stride)
     dataloader = DataLoader(
         dataset, batch_size=batch_size, drop_last=drop_last, num_workers=num_workers

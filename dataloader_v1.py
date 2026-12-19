@@ -1,7 +1,6 @@
+import tiktoken as tt
 import torch
 from torch.utils.data import DataLoader, Dataset
-
-from mybpe import Tokenizer
 
 
 class GPTDatasetV1(Dataset):
@@ -40,9 +39,9 @@ class GPTDatasetV1(Dataset):
     def __len__(self):
         return len(self.starts)
 
-    def __getitem__(self, idx):
+    def __getitem__(self, index: int):
 
-        start = self.starts[idx]
+        start = self.starts[index]
         end = start + self.max_len
 
         input_chunk = self.token_ids[start:end]
@@ -69,7 +68,7 @@ def create_dataloader_v1(
         raise ValueError("num_workers cannot be negative.")
 
     if tokenizer is None:
-        tokenizer = Tokenizer("gpt-2")
+        tokenizer = tt.get_encoding("gpt2")
 
     dataset = GPTDatasetV1(txt=txt, tokenizer=tokenizer, max_len=max_len, stride=stride)
 
